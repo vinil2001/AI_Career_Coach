@@ -1,0 +1,9 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<OutputType>Exe</OutputType>
+	  <UserSecretsId>81b23c3b-d814-4651-a85d-63ef9fab44d5</UserSecretsId>
+  </PropertyGroup>
+</Project>

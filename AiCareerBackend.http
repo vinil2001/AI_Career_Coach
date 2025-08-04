@@ -1,0 +1,21 @@
+@AiCareerBackend_HostAddress = http://localhost:5000
+
+# Test AI Career Assistant API
+POST {{AiCareerBackend_HostAddress}}/api/ai
+Content-Type: application/json
+
+{
+  "message": "Give me advice about starting a career in software development"
+}
+
+###
+
+# Alternative test - shorter message
+POST {{AiCareerBackend_HostAddress}}/api/ai
+Content-Type: application/json
+
+{
+  "message": "Hello, AI assistant!"
+}
+
+###

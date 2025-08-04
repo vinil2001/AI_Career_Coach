@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Coach</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="bg-dark text-white p-3 mb-4">
+        <div class="container d-flex align-items-center">
+            <h2 class="m-0">AI Career Platform</h2>
+        </div>
+    </header>
+    <main class="container mb-5">
+        <h3 class="mb-4">AI Career Coach (GPT)</h3>
+        <div id="chatBox" class="border p-3 mb-3" style="height: 300px; overflow-y: auto;"></div>
+        <div class="input-group">
+            <input id="userInput" type="text" class="form-control" placeholder="Ask me anything...">
+            <button id="send" class="btn btn-primary">Send</button>
+        </div>
+    </main>
+    <footer class="bg-light text-center py-3">
+        <small>&copy; 2025 AI Career Platform. All rights reserved.</small>
+    </footer>
+    <script>
+        document.getElementById("send").addEventListener("click", () => {
+            const input = document.getElementById("userInput").value;
+            const chatBox = document.getElementById("chatBox");
+
+            const userMessage = document.createElement("div");
+            userMessage.className = "text-end mb-2";
+            userMessage.innerHTML = `<span class="badge bg-primary">${input}</span>`;
+            chatBox.appendChild(userMessage);
+            document.getElementById("userInput").value = "";
+
+            fetch("/api/ai", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: input })
+            })
+                .then(res => res.text())
+                .then(reply => {
+                    const aiMessage = document.createElement("div");
+                    aiMessage.className = "text-start mb-2";
+                    aiMessage.innerHTML = `<span class="badge bg-secondary">${reply}</span>`;
+                    chatBox.appendChild(aiMessage);
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                })
+                .catch(() => {
+                    const errorMessage = document.createElement("div");
+                    errorMessage.className = "text-start text-danger mb-2";
+                    errorMessage.innerText = "Error getting AI response.";
+                    chatBox.appendChild(errorMessage);
+                });
+        });
+    </script>
+</body>
+</html>
